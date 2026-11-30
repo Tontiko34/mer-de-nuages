@@ -1699,3 +1699,7 @@ date,camera,moment,heure_locale,fichier,lum,contraste,satur,lum_haut,lum_bas,con
 2026-11-29,montdore,lever,08:43,vignettes/montdore/2026/2026-11-29_lever.jpg,178.8,28.1,23.3,187.9,165.9,36.0,26.3,3.4
 2026-11-29,pdd,matinee,10:32,vignettes/pdd/2026/2026-11-29_matinee.jpg,135.1,49.0,26.5,186.6,135.1,30.4,12.1,-1.8
 2026-11-29,montdore,matinee,10:43,vignettes/montdore/2026/2026-11-29_matinee.jpg,176.8,29.9,17.4,188.3,160.0,35.5,19.4,1.7
+2026-11-30,pdd,lever,08:52,vignettes/pdd/2026/2026-11-30_lever.jpg,146.3,46.5,6.1,181.0,176.6,3.3,4.7,1.8
+2026-11-30,montdore,lever,09:13,vignettes/montdore/2026/2026-11-30_lever.jpg,179.7,18.8,12.2,183.6,181.8,8.8,15.7,2.7
+2026-11-30,pdd,matinee,10:32,vignettes/pdd/2026/2026-11-30_matinee.jpg,144.2,43.7,6.7,175.9,172.2,3.3,5.8,2.3
+2026-11-30,montdore,matinee,10:44,vignettes/montdore/2026/2026-11-30_matinee.jpg,180.0,19.2,9.8,184.7,184.9,9.0,10.7,0.2
