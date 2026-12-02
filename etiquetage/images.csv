@@ -2375,3 +2375,7 @@ date,camera,moment,heure_locale,fichier,lum,contraste,satur,lum_haut,lum_bas,con
 2022-11-29,pdd,matinee,10:32,vignettes/pdd/2022/2022-11-29_matinee.jpg,141.2,30.5,18.9,155.1,156.1,3.2,19.0,12.0
 2022-11-30,pdd,lever,08:52,vignettes/pdd/2022/2022-11-30_lever.jpg,140.3,30.7,8.2,155.0,153.7,1.9,8.9,-4.4
 2022-11-30,pdd,matinee,10:32,vignettes/pdd/2022/2022-11-30_matinee.jpg,137.1,36.1,10.5,164.5,155.0,8.4,9.4,5.0
+2026-12-02,pdd,lever,09:02,vignettes/pdd/2026/2026-12-02_lever.jpg,130.3,48.3,32.3,180.1,127.5,36.9,27.2,-12.5
+2026-12-02,montdore,lever,09:13,vignettes/montdore/2026/2026-12-02_lever.jpg,179.9,29.4,18.0,188.3,165.5,39.2,21.2,3.9
+2026-12-02,pdd,matinee,10:42,vignettes/pdd/2026/2026-12-02_matinee.jpg,134.9,49.6,31.7,187.3,132.3,33.7,26.3,-3.4
+2026-12-02,montdore,matinee,10:42,vignettes/montdore/2026/2026-12-02_matinee.jpg,175.0,32.4,18.4,186.1,152.3,37.6,23.9,4.6
