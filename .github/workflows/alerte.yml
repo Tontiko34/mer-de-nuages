@@ -34,6 +34,13 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python mer_de_nuages.py --sortie docs/index.html
 
+      - name: Page de validation des photos et notification
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          python outils/page_validation.py
+          python outils/notif_validation.py || echo "notification de validation non envoyée"
+
       - name: Mémoriser les alertes envoyées (évite les doublons)
         run: |
           if [ -f etat_alertes.json ] && [ -n "$(git status --porcelain etat_alertes.json)" ]; then

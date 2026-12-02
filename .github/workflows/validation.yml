@@ -1,0 +1,39 @@
+name: Enregistrer une validation de photos
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: validation
+  cancel-in-progress: false
+
+jobs:
+  enregistrer:
+    # Seulement les issues « Validation webcams » ouvertes par le propriétaire du dépôt
+    if: startsWith(github.event.issue.title, 'Validation webcams') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: enreg
+        env:
+          CORPS: ${{ github.event.issue.body }}
+        run: python outils/enregistrer_validation.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add etiquetage/etiquettes.csv
+          git commit -m "Validation des photos par Maxime (#${{ github.event.issue.number }})" || echo rien
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue close ${{ github.event.issue.number }} -R ${{ github.repository }} \
+            -c "✅ Merci ! ${{ steps.enreg.outputs.bilan }} La page de validation sera à jour au prochain calcul (6h20 ou 17h50)."

@@ -871,7 +871,7 @@ td {{ padding:4px 6px; border-bottom:1px solid var(--ligne); }} td small {{ colo
 @media (max-width:380px) {{ .tuiles {{ grid-template-columns:1fr; }} }}
 </style></head><body><main>
 <h1>Mer de nuages &amp; ciel – Puys &amp; Monts Dore</h1>
-<p class="sous">{titre_mode} · mise à jour {maj} · modèles : {html.escape(", ".join(modeles_ok))}</p>
+<p class="sous">{titre_mode} · mise à jour {maj} · modèles : {html.escape(", ".join(modeles_ok))} · <a href="validation/" style="color:inherit">📷 valider les photos</a></p>
 <p class="note">Scores sur 100 · vert foncé = seuil d'alerte atteint (mer de nuages {s_mer}, ciel coloré {s_coul}, nuit étoilée {s_etoi}, neige {s_neige:g} cm).</p>
 {"".join(cartes)}
 <h2>Altitude du haut des nuages</h2>

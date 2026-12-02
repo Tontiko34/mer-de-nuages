@@ -1,4 +1,10 @@
 date,camera,moment,classe,source
+2026-11-26,montdore,lever,N,claude
+2026-11-27,montdore,lever,D,claude
+2026-11-28,montdore,lever,D,claude
+2026-11-29,montdore,lever,D,claude
+2026-11-30,montdore,lever,N,claude
+2026-12-01,montdore,lever,D,claude
 2025-10-01,pdd,lever,N,claude
 2025-10-02,pdd,lever,D,claude
 2025-10-03,pdd,lever,D,claude
@@ -394,3 +400,9 @@ date,camera,moment,classe,source
 2026-11-21,pdd,lever,N,claude
 2026-11-22,pdd,lever,N,claude
 2026-11-24,pdd,lever,I,claude
+2026-11-26,pdd,lever,N,claude
+2026-11-27,pdd,lever,N,claude
+2026-11-28,pdd,lever,M,claude
+2026-11-29,pdd,lever,D,claude
+2026-11-30,pdd,lever,N,claude
+2026-12-01,pdd,lever,M,claude
