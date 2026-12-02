@@ -1,0 +1,43 @@
+name: Historique lent (webcams + prévisions, mois par mois)
+
+# Lancement : modifier historique.txt ("AAAA-MM AAAA-MM" = premier et dernier mois)
+# Très lent volontairement (pause de 4 s entre deux requêtes) ; enregistre après chaque mois.
+on:
+  push:
+    paths: ["historique.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historique
+  cancel-in-progress: false
+
+jobs:
+  historique:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Mois par mois
+        env:
+          PAUSE: "4"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          read DEBUT FIN < historique.txt
+          M="$DEBUT"
+          while [ "$(date -d "$M-01" +%Y%m)" -le "$(date -d "$FIN-01" +%Y%m)" ]; do
+            D1="$M-01"; D2=$(date -d "$D1 +1 month -1 day" +%F)
+            python outils/collecte_webcams.py "$D1" "$D2" pdd || true
+            python outils/features_mer.py "$D1" "$D2" || true
+            git add etiquetage
+            git commit -qm "Historique $M" || true
+            for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
+            M=$(date -d "$D1 +1 month" +%Y-%m)
+          done

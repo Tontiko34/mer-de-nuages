@@ -149,7 +149,7 @@ def main(debut, fin, cams=("pdd", "montdore")):
                     w.writerow([d.isoformat(), cam, moment, t.strftime("%H:%M"), ""] + [""] * 8)
                     print(f"[manque] {d} {cam} {moment} : {e}", file=sys.stderr)
                 f.flush()
-                time.sleep(1)
+                time.sleep(float(os.environ.get("PAUSE", "1")))
         d += dt.timedelta(days=1)
     f.close()
     print(f"{n} images collectées")

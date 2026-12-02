@@ -54,7 +54,7 @@ def main(debut, fin):
         for modele in cfg["modeles"]:
             for p in cfg["points_vallee"]:
                 rep = m.telecharger_sur(p, modele, cfg, d0, d1, p["nom"])
-                time.sleep(1)
+                time.sleep(float(os.environ.get("PAUSE", "1")))
                 if not rep:
                     continue
                 h = rep["hourly"]
