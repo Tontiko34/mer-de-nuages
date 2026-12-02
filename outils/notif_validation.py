@@ -12,6 +12,14 @@ etat = json.load(open(f_etat, encoding="utf-8")) if os.path.exists(f_etat) else 
 images = {(r["date"], r["camera"], r["moment"]): r for r in
           csv.DictReader(open(os.path.join(RACINE, "etiquetage", "images.csv"), encoding="utf-8")) if r["fichier"]}
 aujourdhui = dt.date.today()
+
+
+def reponse(d, classe):
+    """Lien qui ouvre une issue GitHub pré-remplie : il suffit de toucher « Submit new issue »."""
+    from urllib.parse import quote
+    corps = f"Réponse depuis la notification (ne pas modifier) :\n```\n{d};pdd;lever;{classe}\n```"
+    return (f"https://github.com/{DEPOT}/issues/new?title={quote('Validation webcams')}"
+            f"&body={quote(corps)}")
 for k in (0, 1, 2):
     d = (aujourdhui - dt.timedelta(days=k)).isoformat()
     if f"mer:{d}" not in etat or f"verif:{d}" in etat:
@@ -25,13 +33,14 @@ for k in (0, 1, 2):
         "topic": topic,
         "title": "📷 C'était une mer de nuages ?",
         "message": (f"Une mer de nuages était annoncée {quand} (score {etat[f'mer:{d}']}). "
-                    f"Voici le Puy de Dôme à {img['heure_locale']}. Touche pour valider (10 s)."),
+                    f"Voici le Puy de Dôme à {img['heure_locale']}. Réponds avec un bouton (puis « Submit new issue » sur GitHub), ou touche la notification pour voir la photo en grand."),
         "tags": ["camera"],
         "priority": 2,
         "attach": f"https://raw.githubusercontent.com/{DEPOT}/main/etiquetage/{img['fichier']}",
         "filename": f"puy-de-dome-{d}.jpg",
         "click": f"{PAGE}?jour={d}",
-        "actions": [{"action": "view", "label": "Valider", "url": f"{PAGE}?jour={d}"}],
+        "actions": [{"action": "view", "label": lib, "url": reponse(d, cl)}
+                    for lib, cl in (("✅ Oui", "M"), ("❌ Non", "X"), ("🤔 Partielle", "P"))],
     }
     if topic:
         req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(corps).encode("utf-8"),

@@ -4,12 +4,14 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(RACINE, "etiquetage", "etiquettes.csv")
 corps = os.environ.get("CORPS", "")
 reponses = {}
-for d, cam, mom, cl in re.findall(r"(\d{4}-\d{2}-\d{2});(pdd|montdore);(lever|matinee);([MPNDI])", corps):
+for d, cam, mom, cl in re.findall(r"(\d{4}-\d{2}-\d{2});(pdd|montdore);(lever|matinee);([MPNDIX])", corps):
     reponses[(d, cam, mom)] = cl
 lignes = list(csv.DictReader(open(F, encoding="utf-8"))) if os.path.exists(F) else []
 modifiees = 0
 for r in lignes:
     k = (r["date"], r["camera"], r["moment"])
+    if reponses.get(k) == "X" and r["classe"] in ("N", "D"):
+        reponses[k] = r["classe"]   # « pas de mer de nuages » : on garde nuage / dégagé déjà proposé
     if k in reponses:
         if r["classe"] != reponses[k]:
             modifiees += 1
