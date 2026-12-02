@@ -23,6 +23,8 @@ with open(F, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=["date", "camera", "moment", "classe", "source"])
     w.writeheader(); w.writerows(lignes)
 n = len(re.findall(r"\d{4}-\d{2}-\d{2};", corps))
-print(f"{n} réponses enregistrées, dont {modifiees} corrections de mon classement.")
+bilan = (f"{n} réponse{'s' if n > 1 else ''} enregistrée{'s' if n > 1 else ''}"
+         + (f", dont {modifiees} correction{'s' if modifiees > 1 else ''} de mon classement." if modifiees else "."))
+print(bilan)
 with open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a") as f:
-    f.write(f"bilan={n} réponses enregistrées, dont {modifiees} corrections de mon classement.\n")
+    f.write(f"bilan={bilan}\n")
