@@ -110,13 +110,13 @@ header { padding:14px 14px 4px; } h1 { font-size:1.25rem; margin:0 0 4px; } .dou
 .vide { text-align:center; padding:40px 20px; color:var(--doux); }
 </style></head><body>
 <header><h1>Valider les photos</h1>
-<div class="doux">Pour chaque photo, touche ce que tu vois (en pointillés : ma proposition, touche-la pour la confirmer). Puis « Envoyer » (une page GitHub s'ouvre : touche « Submit new issue »).</div></header>
+<div class="doux">Pour chaque photo, touche ce que tu vois sous le sommet (en pointillés : ma proposition, touche-la pour la confirmer). Les nuages au-dessus ne comptent pas : ciel couvert en altitude mais vallée visible = « Pas de mer, vallée visible ». Puis « Envoyer » (une page GitHub s'ouvre : touche « Submit new issue »).</div></header>
 <div class="filtre" id="filtre"></div>
 <main id="liste"></main>
 <div class="barre"><span class="doux" id="compte">0 réponse</span><button id="envoyer" disabled>Envoyer</button></div>
 <script>
 const DONNEES = __DONNEES__;
-const CLASSES = [["M","☁️ Mer de nuages"],["P","Partielle"],["N","Dans le nuage"],["D","Dégagé"],["I","Illisible"]];
+const CLASSES = [["M","☁️ Mer de nuages"],["P","Mer partielle"],["N","Sommet dans le nuage"],["D","Pas de mer, vallée visible"],["I","Illisible"]];
 const NOMS_CAM = {pdd:"Puy de Dôme", montdore:"Mont-Dore sommet"};
 const JOURS = ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 let choix = {};
