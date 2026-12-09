@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: previsions
+  group: donnees   # une seule tâche d'écriture des données à la fois
   cancel-in-progress: false
 
 jobs:
