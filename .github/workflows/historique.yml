@@ -1,10 +1,13 @@
 name: Historique lent (webcams + prévisions, mois par mois)
 
-# Lancement : modifier historique.txt ("AAAA-MM AAAA-MM" = premier et dernier mois)
-# Très lent volontairement (pause de 4 s entre deux requêtes) ; enregistre après chaque mois.
+# historique.txt = "AAAA-MM AAAA-MM" (prochain mois à traiter, dernier mois) ou "fini".
+# Très lent volontairement (pause de 4 s entre deux requêtes). Enregistre après chaque mois,
+# s'arrête au bout de ~5 h et reprend seul la nuit suivante là où il s'était arrêté.
 on:
   push:
     paths: ["historique.txt"]
+  schedule:
+    - cron: "15 21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,14 +33,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          read DEBUT FIN < historique.txt
-          M="$DEBUT"
+          if grep -q fini historique.txt; then echo "Historique terminé"; exit 0; fi
+          read M FIN < historique.txt
+          T0=$(date +%s)
           while [ "$(date -d "$M-01" +%Y%m)" -le "$(date -d "$FIN-01" +%Y%m)" ]; do
+            if [ $(( $(date +%s) - T0 )) -gt 18000 ]; then echo "Pause : reprise la nuit prochaine à $M"; break; fi
             D1="$M-01"; D2=$(date -d "$D1 +1 month -1 day" +%F)
             python outils/collecte_webcams.py "$D1" "$D2" pdd || true
             python outils/features_mer.py "$D1" "$D2" || true
-            git add etiquetage
-            git commit -qm "Historique $M" || true
-            for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
             M=$(date -d "$D1 +1 month" +%Y-%m)
+            if [ "$(date -d "$M-01" +%Y%m)" -gt "$(date -d "$FIN-01" +%Y%m)" ]; then echo fini > historique.txt; else echo "$M $FIN" > historique.txt; fi
+            git add etiquetage historique.txt
+            git commit -qm "Historique $D1" || true
+            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
           done

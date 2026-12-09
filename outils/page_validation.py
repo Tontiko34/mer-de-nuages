@@ -57,7 +57,7 @@ def elements(jours_recents=14):
     jours = [(aujourdhui - dt.timedelta(days=k)).isoformat() for k in range(jours_recents)]
     alertes = {k.split(":")[1]: v for k, v in etat.items() if k.startswith("mer:")}
     for d in sorted(jours, key=lambda d: (d in alertes, d), reverse=True):
-        for cam in ("pdd", "montdore"):
+        for cam in ("pdd", "montdore", "superbesse"):
             raison = f"alerte mer de nuages (score {alertes[d]})" if d in alertes else "jour récent"
             ajouter((d, cam, "lever"), raison)
     for f in sorted(glob.glob(os.path.join(ETQ, "verification_*.json"))):
@@ -117,7 +117,7 @@ header { padding:14px 14px 4px; } h1 { font-size:1.25rem; margin:0 0 4px; } .dou
 <script>
 const DONNEES = __DONNEES__;
 const CLASSES = [["M","☁️ Mer de nuages"],["P","Mer partielle"],["N","Sommet dans le nuage"],["D","Pas de mer, vallée visible"],["I","Illisible"]];
-const NOMS_CAM = {pdd:"Puy de Dôme", montdore:"Mont-Dore sommet"};
+const NOMS_CAM = {pdd:"Puy de Dôme", montdore:"Mont-Dore sommet", superbesse:"Super-Besse haut"};
 const JOURS = ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 let choix = {};
 try { choix = JSON.parse(localStorage.getItem("validation") || "{}"); } catch(e) {}

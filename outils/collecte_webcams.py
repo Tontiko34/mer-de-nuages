@@ -8,7 +8,8 @@ Enregistre une vignette et quelques mesures d'image dans etiquetage/.
 
 Caméras :
   * pdd      : sommet du Puy de Dôme (OPGC, 1465 m) – archives depuis le 21/12/2012, heure locale ;
-  * montdore : sommet de la station du Mont-Dore (1780 m) – archives depuis 10/2025, heure UTC.
+  * montdore : sommet de la station du Mont-Dore (1780 m) – archives depuis 10/2025, heure UTC ;
+  * superbesse : haut de la station de Super-Besse – archives depuis le 30/11/2025, heure UTC.
 
 Usage : python outils/collecte_webcams.py AAAA-MM-JJ AAAA-MM-JJ [pdd,montdore]
 Téléchargement lent (≈1 requête/s) pour ne pas charger les serveurs.
@@ -88,19 +89,20 @@ def image_pdd(t_local):
     return t, get(url)
 
 
-_cache_md = {}
+_cache_skol = {}
 
 
-def image_montdore(t_local):
+def image_skol(cle_cam, t_local):
+    """Webcams Webcam-HD / Skol (Mont-Dore, Super-Besse) : archives S3 horodatées en UTC."""
     base = "https://skol-webcams-archives.s3.fr-par.scw.cloud/"
     tu = ev.local_vers_utc(t_local).replace(tzinfo=None)
     jour = f"{tu:%Y/%m/%d}"
-    if jour not in _cache_md:
-        txt = get(f"{base}?list-type=2&prefix=archives/sancy_sommet-station/small/{jour}/").decode()
-        _cache_md[jour] = re.findall(r"<Key>([^<]+)</Key>", txt)
+    if (cle_cam, jour) not in _cache_skol:
+        txt = get(f"{base}?list-type=2&prefix=archives/{cle_cam}/small/{jour}/").decode()
+        _cache_skol[(cle_cam, jour)] = re.findall(r"<Key>([^<]+)</Key>", txt)
         time.sleep(0.5)
     meilleur, ecart = None, None
-    for k in _cache_md[jour]:
+    for k in _cache_skol[(cle_cam, jour)]:
         m = re.search(r"-(\d{8}T\d{4})", k)
         tk = dt.datetime.strptime(m.group(1), "%Y%m%dT%H%M")
         e = abs((tk - tu).total_seconds())
@@ -112,10 +114,19 @@ def image_montdore(t_local):
     return t_local + (tk - tu), get(base + k)
 
 
-CAMERAS = {"pdd": image_pdd, "montdore": image_montdore}
+def image_montdore(t_local):
+    return image_skol("sancy_sommet-station", t_local)
 
 
-def main(debut, fin, cams=("pdd", "montdore")):
+def image_superbesse(t_local):
+    return image_skol("sancy_superbesse-haut", t_local)
+
+
+CAMERAS = {"pdd": image_pdd, "montdore": image_montdore, "superbesse": image_superbesse}
+DEBUT_ARCHIVES = {"montdore": dt.date(2025, 10, 1), "superbesse": dt.date(2025, 11, 30)}
+
+
+def main(debut, fin, cams=("pdd", "montdore", "superbesse")):
     os.makedirs(RACINE, exist_ok=True)
     fait = deja_fait()
     nouveau = not os.path.exists(CSV)
@@ -132,7 +143,7 @@ def main(debut, fin, cams=("pdd", "montdore")):
             for cam in cams:
                 if (d.isoformat(), cam, moment) in fait:
                     continue
-                if cam == "montdore" and d < dt.date(2025, 10, 1):
+                if d < DEBUT_ARCHIVES.get(cam, dt.date(2012, 12, 21)):
                     continue
                 try:
                     t_reel, data = CAMERAS[cam](t)
@@ -156,5 +167,5 @@ def main(debut, fin, cams=("pdd", "montdore")):
 
 
 if __name__ == "__main__":
-    cams = sys.argv[3].split(",") if len(sys.argv) > 3 else ("pdd", "montdore")
+    cams = sys.argv[3].split(",") if len(sys.argv) > 3 else ("pdd", "montdore", "superbesse")
     main(sys.argv[1], sys.argv[2], cams)
