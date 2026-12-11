@@ -56,6 +56,24 @@
       "nom": "Haute-Dordogne (Bort)",
       "lat": 45.4,
       "lon": 2.5
+    },
+    {
+      "id": "aurillac",
+      "nom": "Bassin d'Aurillac",
+      "lat": 44.93,
+      "lon": 2.44
+    },
+    {
+      "id": "jordanne",
+      "nom": "Vallée de la Jordanne (Mandailles)",
+      "lat": 45.07,
+      "lon": 2.65
+    },
+    {
+      "id": "mars",
+      "nom": "Vallée du Mars (Le Falgoux)",
+      "lat": 45.15,
+      "lon": 2.62
     }
   ],
   "sommets": [
@@ -131,6 +149,15 @@
         "dordogne",
         "sioule",
         "ouest"
+      ]
+    },
+    {
+      "nom": "Puy Mary",
+      "altitude": 1783,
+      "vallees": [
+        "aurillac",
+        "jordanne",
+        "mars"
       ]
     },
     {
