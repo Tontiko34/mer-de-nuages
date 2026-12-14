@@ -5321,3 +5321,15 @@ date,camera,moment,heure_locale,fichier,lum,contraste,satur,lum_haut,lum_bas,con
 2026-12-13,pdd,matinee,10:52,,,,,,,,,
 2026-12-13,montdore,matinee,10:52,,,,,,,,,
 2026-12-13,superbesse,matinee,10:52,,,,,,,,,
+2026-12-13,pdd,lever,09:12,vignettes/pdd/2026/2026-12-13_lever.jpg,145.8,46.9,7.0,180.0,175.2,3.3,4.2,1.8
+2026-12-13,montdore,lever,09:23,vignettes/montdore/2026/2026-12-13_lever.jpg,178.7,15.7,9.1,179.5,181.7,10.1,10.1,1.5
+2026-12-13,superbesse,lever,09:24,vignettes/superbesse/2026/2026-12-13_lever.jpg,151.9,45.2,22.8,193.0,172.2,20.2,13.8,3.0
+2026-12-13,pdd,matinee,10:52,vignettes/pdd/2026/2026-12-13_matinee.jpg,144.1,48.0,7.7,179.2,175.2,3.3,5.5,2.9
+2026-12-13,montdore,matinee,10:47,vignettes/montdore/2026/2026-12-13_matinee.jpg,178.8,17.7,8.5,179.9,183.3,9.6,8.7,1.9
+2026-12-13,superbesse,matinee,10:54,vignettes/superbesse/2026/2026-12-13_matinee.jpg,150.0,43.5,28.8,188.4,169.8,24.6,14.7,7.6
+2026-12-14,pdd,lever,09:12,,,,,,,,,
+2026-12-14,montdore,lever,09:12,,,,,,,,,
+2026-12-14,superbesse,lever,09:12,,,,,,,,,
+2026-12-14,pdd,matinee,10:52,,,,,,,,,
+2026-12-14,montdore,matinee,10:52,,,,,,,,,
+2026-12-14,superbesse,matinee,10:52,,,,,,,,,
