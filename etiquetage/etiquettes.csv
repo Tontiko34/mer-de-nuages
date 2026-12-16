@@ -13,6 +13,7 @@ date,camera,moment,classe,source
 2026-12-07,montdore,lever,D,maxime
 2026-12-08,montdore,lever,D,maxime
 2026-12-09,montdore,lever,N,maxime
+2026-12-14,montdore,lever,I,maxime
 2025-10-01,pdd,lever,N,claude
 2025-10-02,pdd,lever,P,maxime
 2025-10-03,pdd,lever,D,claude
@@ -423,6 +424,7 @@ date,camera,moment,classe,source
 2026-12-08,pdd,lever,M,maxime
 2026-12-09,pdd,lever,N,maxime
 2026-12-12,pdd,lever,X,maxime
+2026-12-14,pdd,lever,N,maxime
 2026-12-15,pdd,lever,M,maxime
 2026-12-02,superbesse,lever,D,maxime
 2026-12-03,superbesse,lever,D,maxime
@@ -432,4 +434,5 @@ date,camera,moment,classe,source
 2026-12-07,superbesse,lever,D,maxime
 2026-12-08,superbesse,lever,D,maxime
 2026-12-09,superbesse,lever,D,maxime
+2026-12-14,superbesse,lever,D,maxime
 2026-12-15,superbesse,lever,M,maxime
